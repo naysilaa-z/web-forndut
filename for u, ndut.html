@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Untuk Atan ♡</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ffd6e5,#ffeef4);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* HALAMAN */
+
+.page{
+    display:none;
+
+    width:90%;
+    max-width:650px;
+    min-height:70vh;
+
+    padding:35px 25px;
+
+    background:rgba(255,255,255,0.92);
+
+    border-radius:25px;
+
+    text-align:center;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.page.active{
+    display:flex;
+}
+
+/* TULISAN */
+
+h1{
+    color:#c94f76;
+    font-size:45px;
+}
+
+h2{
+    color:#c94f76;
+}
+
+p{
+    color:#5b4b50;
+    line-height:1.9;
+    font-size:16px;
+}
+
+/* HIASAN */
+
+.deco{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+/* BUTTON */
+
+button{
+    border:none;
+    padding:12px 25px;
+    margin:8px;
+
+    border-radius:25px;
+
+    background:#c94f76;
+    color:white;
+
+    cursor:pointer;
+    font-size:14px;
+
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:#a83d61;
+}
+
+/* HALAMAN PEMBUKA */
+
+#opening{
+
+    position:fixed;
+
+    inset:0;
+
+    background:linear-gradient(
+        135deg,
+        #f7cbd9,
+        #ffeaf1
+    );
+
+    z-index:10;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    flex-direction:column;
+
+    text-align:center;
+}
+
+.envelope{
+
+    font-size:110px;
+
+    cursor:pointer;
+
+    animation:float 2s infinite;
+}
+
+@keyframes float{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-12px);
+    }
+
+}
+
+/* HATI TERBANG */
+
+.heart{
+
+    position:fixed;
+
+    bottom:-30px;
+
+    font-size:25px;
+
+    animation:up 7s linear infinite;
+
+    opacity:.7;
+
+    z-index:0;
+}
+
+@keyframes up{
+
+    0%{
+        transform:translateY(0);
+        opacity:0;
+    }
+
+    20%{
+        opacity:.8;
+    }
+
+    100%{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+
+}
+
+/* HALAMAN SEDIH */
+
+.dark{
+
+    background:#353141;
+
+}
+
+.dark p{
+
+    color:#ddd4da;
+
+}
+
+.dark h2{
+
+    color:#e7a8bc;
+
+}
+
+/* HALAMAN TERAKHIR */
+
+.final{
+
+    background:#ffe0ea;
+
+}
+
+.bigheart{
+
+    font-size:90px;
+
+    color:#d64f78;
+
+    animation:pulse 1.5s infinite;
+
+}
+
+@keyframes pulse{
+
+    50%{
+        transform:scale(1.15);
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- HATI TERBANG -->
+
+<div class="heart" style="left:10%;animation-delay:0s;">♡</div>
+<div class="heart" style="left:25%;animation-delay:2s;">♥</div>
+<div class="heart" style="left:45%;animation-delay:4s;">♡</div>
+<div class="heart" style="left:65%;animation-delay:1s;">♥</div>
+<div class="heart" style="left:85%;animation-delay:3s;">♡</div>
+
+
+<!-- PEMBUKA -->
+
+<div id="opening">
+
+    <div class="envelope" onclick="openLetter()">
+        💌
+    </div>
+
+    <h1>Untuk Atan ♡</h1>
+
+    <p>
+        ada sesuatu yang mau aku sampaikan...
+    </p>
+
+    <button onclick="openLetter()">
+        Buka surat 💕
+    </button>
+
+</div>
+
+
+<!-- HALAMAN 1 -->
+
+<div class="page active">
+
+    <div class="deco">
+        💕 ✨ 🌷 ✨ 💕
+    </div>
+
+    <h1>
+        hai atan!!
+    </h1>
+
+    <p>
+        aku bikin sesuatu kecil buat kamu...
+    </p>
+
+    <button onclick="nextPage()">
+        Buka pesan ♡
+    </button>
+
+</div>
+
+
+<!-- HALAMAN 2 -->
+
+<div class="page">
+
+    <div class="deco">
+        ☁️ ♡ ☁️
+    </div>
+
+    <p>
+
+        aku bikin ini cuma mau ucapin Makasi banyak karna kamu
+        masih mau bales chat aku dan masih mau terima kabar aku,
+        padahal kita uda putus
+
+    </p>
+
+    <div class="deco">
+        🤍
+    </div>
+
+    <button onclick="prevPage()">← Back</button>
+
+    <button onclick="nextPage()">Next →</button>
+
+</div>
+
+
+<!-- HALAMAN 3 -->
+
+<div class="page dark">
+
+    <div class="deco">
+        🌙 💔 ✨
+    </div>
+
+    <h2>
+        jujur...
+    </h2>
+
+    <p>
+
+        aku kangen kamu banget, jujur aku gabisa hilangin rasa
+        berharap aku ke kamu, aku masih selalu berharap kalo kita
+        bisa Kembali lagi bersama
+
+    </p>
+
+    <div class="deco">
+        ♡
+    </div>
+
+    <button onclick="prevPage()">← Back</button>
+
+    <button onclick="nextPage()">Next →</button>
+
+</div>
+
+
+<!-- HALAMAN 4 -->
+
+<div class="page">
+
+    <div class="deco">
+        🌷 💕 🌷
+    </div>
+
+    <h2>
+        atan...
+    </h2>
+
+    <p>
+
+        atan, aku tau kamu pasti uda bosen baca semua longtext
+        dari aku yang mungkin gada artinya. Aku gabakal bosen
+        untuk selalu minta maaf, mengucapkan terimakasi,
+        dan mengapresiasi apa yang uda kamu lakuin selama ini
+
+    </p>
+
+    <div class="deco">
+        💐
+    </div>
+
+    <button onclick="prevPage()">← Back</button>
+
+    <button onclick="nextPage()">Next →</button>
+
+</div>
+
+
+<!-- HALAMAN 5 -->
+
+<div class="page dark">
+
+    <div class="deco">
+        ✦ 🌙 ✧ ⭐ ✧ 🌙 ✦
+    </div>
+
+    <h2>
+        untuk kamu...
+    </h2>
+
+    <p>
+
+        kamu lahir di dunia ini untuk menjadi anak laki laki
+        yang kuat, makanya kamu selalu diberi cobaan yang mungkin
+        kamu ga sanggup untuk jalanin, dimulai dari pkl,
+        hubungan kita, dan mungkin dari keluarga kamu juga
+
+    </p>
+
+    <div class="deco">
+        🌌
+    </div>
+
+    <button onclick="prevPage()">← Back</button>
+
+    <button onclick="nextPage()">Next →</button>
+
+</div>
+
+
+<!-- HALAMAN 6 -->
+
+<div class="page">
+
+    <div class="deco">
+        🫂 💗 🫂
+    </div>
+
+    <p>
+
+        Makasi banyak ya kamu uda bertahan sampai sejauh ini
+        dengan banyaknya cobaan yang ada di hidup kamu,
+        semoga semua ujian yang ada di hidup kamu,
+        sebentar lagi akan diganti dengan kebahagiaan
+        yang gapernah hilang
+
+    </p>
+
+    <div class="deco">
+        🫂
+    </div>
+
+    <button onclick="prevPage()">← Back</button>
+
+    <button onclick="nextPage()">Next →</button>
+
+</div>
+
+
+<!-- HALAMAN TERAKHIR -->
+
+<div class="page final">
+
+    <div class="deco">
+        💕 ✨ 💕
+    </div>
+
+    <h1>
+        makasih banyak ya atan
+    </h1>
+
+    <p>
+
+        kamu uda pernah jadi laki laki yang selalu bikin aku bahagia
+
+    </p>
+
+    <div class="bigheart">
+        ❤️
+    </div>
+
+    <h2>
+        I love u so much than anything
+    </h2>
+
+    <p>
+        ♡
+    </p>
+
+    <button onclick="prevPage()">
+        ← Back
+    </button>
+
+</div>
+
+
+<script>
+
+let currentPage = 0;
+
+const pages = document.querySelectorAll(".page");
+
+
+function openLetter(){
+
+    document.getElementById("opening").style.display = "none";
+
+}
+
+
+function showPage(index){
+
+    pages.forEach(function(page){
+
+        page.classList.remove("active");
+
+    });
+
+    pages[index].classList.add("active");
+
+}
+
+
+function nextPage(){
+
+    if(currentPage < pages.length - 1){
+
+        currentPage++;
+
+        showPage(currentPage);
+
+    }
+
+}
+
+
+function prevPage(){
+
+    if(currentPage > 0){
+
+        currentPage--;
+
+        showPage(currentPage);
+
+    }
+
+}
+
+</script>
+
+
+</body>
+</html>
